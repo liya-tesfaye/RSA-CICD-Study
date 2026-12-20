@@ -95,23 +95,22 @@ def inspect_permissions(node, scope, findings):
     permissions = node_to_python(node)
 
     if not isinstance(permissions, dict):
-        if str(permissions).lower() == "write-all":
-            findings.append(f"{scope}: WRITE_ALL")
-        elif str(permissions).lower() == "read-all":
-            findings.append(f"{scope}: READ_ALL")
+        value = str(permissions).lower()
+
+        if value in ("write-all", "read-all"):
+            findings.append(f"{scope}: {value.upper()}")
         else:
             findings.append(f"{scope}: NON_STANDARD")
         return
 
     if not permissions:
         findings.append(f"{scope}: EMPTY")
+        return
 
     for permission, access in permissions.items():
-        access = str(access).lower()
-
-        if access == "write":
-            findings.append(
-                f"{scope}: {permission}=write (line {get_line(node)})"
+        findings.append(
+            f"{scope}: {permission}={access} "
+            f"(line {get_line(node)})"
             )
 
 
@@ -150,6 +149,7 @@ def inspect_workflow(file_path):
         "workflow": str(relative),
         "step_actions_sha": 0,
         "step_actions_mutable": 0,
+        "step_actions_local": 0,
         "step_actions_other": 0,
         "reusable_sha": 0,
         "reusable_mutable": 0,
@@ -211,6 +211,8 @@ def inspect_workflow(file_path):
                     )
 
                 # Reusable workflow references
+
+                # Reusable workflow references
                 job_uses = mapping_value(job_node, "uses")
 
                 if job_uses is not None:
@@ -230,6 +232,7 @@ def inspect_workflow(file_path):
                         f"(line {get_line(job_uses)}) | "
                     )
 
+
                 # Step-level actions
                 steps_node = mapping_value(job_node, "steps")
 
@@ -237,16 +240,17 @@ def inspect_workflow(file_path):
                     for step in steps_node.value:
                         uses_node = mapping_value(step, "uses")
 
+
                         if uses_node is not None:
                             reference = scalar_value(uses_node)
-                            classification = classify_reference(
-                                reference
-                            )
+                            classification = classify_reference(reference)
 
                             if classification == "FULL_SHA":
                                 result["step_actions_sha"] += 1
                             elif classification == "MUTABLE_TAG_OR_BRANCH":
                                 result["step_actions_mutable"] += 1
+                            elif classification == "LOCAL_ACTION":
+                                result["step_actions_local"] += 1
                             else:
                                 result["step_actions_other"] += 1
 
@@ -255,6 +259,7 @@ def inspect_workflow(file_path):
                                 f"[{classification}] "
                                 f"(line {get_line(uses_node)}) | "
                             )
+
 
                         # Inspect shell commands for possible injection
                         run_node = mapping_value(step, "run")

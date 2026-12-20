@@ -55,7 +55,7 @@ def main():
             "One full SHA action": result["step_actions_sha"] == 1,
             "One mutable action": result["step_actions_mutable"] == 1,
             "One local action classified separately": (
-                result["step_actions_other"] == 1
+                result["step_actions_local"] == 1
             ),
             "One mutable reusable workflow": (
                 result["reusable_mutable"] == 1
