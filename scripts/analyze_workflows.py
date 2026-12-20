@@ -1,291 +1,348 @@
 
-import os
-import re
 import csv
+import re
+from pathlib import Path
+
 import yaml
-
-SNAPSHOT_DIR = "data/workflow_snapshots"
-RESULTS_DIR = "results"
-
-os.makedirs(RESULTS_DIR, exist_ok=True)
+from yaml.nodes import MappingNode, ScalarNode, SequenceNode
 
 
-def load_yaml(file_path):
-    """Load a GitHub Actions YAML workflow."""
-    try:
-        with open(file_path, "r", encoding="utf-8-sig") as file:
-            return yaml.safe_load(file) or {}
-    except Exception as error:
-        print(f"Could not read {file_path}: {error}")
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOT_DIR = ROOT / "data" / "workflow_snapshots"
+OUTPUT_FILE = ROOT / "results" / "pilot-analysis-v2.csv"
+
+SHA_PATTERN = re.compile(r"^[0-9a-fA-F]{40}$")
+
+# These GitHub context values can contain data supplied by users.
+UNTRUSTED_PATTERNS = [
+    r"github\.event\.",
+    r"github\.head_ref",
+    r"github\.event_path",
+]
+
+def mapping_value(node, key):
+    """Get a value from a YAML mapping node."""
+    if not isinstance(node, MappingNode):
         return None
+
+    for key_node, value_node in node.value:
+        if isinstance(key_node, ScalarNode) and key_node.value == key:
+            return value_node
+
+    return None
+
+
+def scalar_value(node):
+    if isinstance(node, ScalarNode):
+        return node.value
+    return None
+
+
+def node_to_python(node):
+    """Convert a YAML node into ordinary Python values."""
+    if isinstance(node, ScalarNode):
+        return node.value
+
+    if isinstance(node, SequenceNode):
+        return [node_to_python(item) for item in node.value]
+
+    if isinstance(node, MappingNode):
+        result = {}
+        for key_node, value_node in node.value:
+            key = scalar_value(key_node)
+            if key is not None:
+                result[key] = node_to_python(value_node)
+        return result
+
+    return None
+
+
+def get_line(node):
+    if node is None:
+        return ""
+    return str(node.start_mark.line + 1)
 
 
 def classify_reference(reference):
-    """Classify a GitHub action or reusable workflow reference."""
+    """Classify an external GitHub action or reusable workflow."""
+    if not reference:
+        return "UNCLASSIFIED"
 
-    if not isinstance(reference, str):
-        return None
+    reference = reference.strip()
 
     if reference.startswith("./"):
-        return None
+        return "LOCAL_ACTION"
+
+    if reference.startswith("docker://"):
+        return "DOCKER_ACTION"
 
     if "@" not in reference:
         return "UNCLASSIFIED"
 
     version = reference.rsplit("@", 1)[1]
 
-    if re.fullmatch(r"[0-9a-fA-F]{40}", version):
+    if SHA_PATTERN.fullmatch(version):
         return "FULL_SHA"
-
-    if version.startswith("refs/heads/"):
-        return "MUTABLE_BRANCH"
-
-    if version.startswith("refs/tags/"):
-        return "MUTABLE_TAG"
-
-    if version in ("main", "master", "develop"):
-        return "MUTABLE_BRANCH"
 
     return "MUTABLE_TAG_OR_BRANCH"
 
 
-def inspect_workflow(data):
-    """Extract security measurements from one workflow."""
+def inspect_permissions(node, scope, findings):
+    if node is None:
+        findings.append(f"{scope}: MISSING")
+        return
+
+    permissions = node_to_python(node)
+
+    if not isinstance(permissions, dict):
+        if str(permissions).lower() == "write-all":
+            findings.append(f"{scope}: WRITE_ALL")
+        elif str(permissions).lower() == "read-all":
+            findings.append(f"{scope}: READ_ALL")
+        else:
+            findings.append(f"{scope}: NON_STANDARD")
+        return
+
+    if not permissions:
+        findings.append(f"{scope}: EMPTY")
+
+    for permission, access in permissions.items():
+        access = str(access).lower()
+
+        if access == "write":
+            findings.append(
+                f"{scope}: {permission}=write (line {get_line(node)})"
+            )
+
+
+def get_triggers(on_node):
+    if on_node is None:
+        return []
+
+    if isinstance(on_node, ScalarNode):
+        return [on_node.value]
+
+    if isinstance(on_node, SequenceNode):
+        return [
+            item.value for item in on_node.value
+            if isinstance(item, ScalarNode)
+        ]
+
+    if isinstance(on_node, MappingNode):
+        return [
+            key.value for key, value in on_node.value
+            if isinstance(key, ScalarNode)
+        ]
+
+    return []
+
+
+def inspect_workflow(file_path):
+    relative = file_path.relative_to(SNAPSHOT_DIR)
+    parts = relative.parts
+
+    repository = parts[0] if len(parts) > 0 else ""
+    snapshot = parts[1] if len(parts) > 1 else ""
 
     result = {
+        "repository": repository,
+        "snapshot": snapshot,
+        "workflow": str(relative),
         "step_actions_sha": 0,
         "step_actions_mutable": 0,
-        "reusable_workflows_sha": 0,
-        "reusable_workflows_mutable": 0,
-        "unclassified_references": 0,
-        "permissions_status": "MISSING",
-        "write_permissions": 0,
-        "write_all": False,
-        "pull_request": False,
-        "pull_request_target": False,
-        "untrusted_shell_expressions": 0,
+        "step_actions_other": 0,
+        "reusable_sha": 0,
+        "reusable_mutable": 0,
+        "reusable_other": 0,
+        "permissions_findings": "",
+        "triggers": "",
+        "has_pull_request_target": False,
+        "potential_injection_findings": "",
         "secret_references": 0,
         "github_token_references": 0,
-        "oidc_permissions": False,
-        "references_evidence": [],
-        "injection_evidence": []
+        "reference_evidence": "",
+        "injection_evidence": "",
+        "parse_error": "",
     }
 
-    if not isinstance(data, dict):
-        return result
+    try:
+        content = file_path.read_text(encoding="utf-8")
+        root = yaml.compose(content, Loader=yaml.BaseLoader)
 
-    # 1. Workflow-level permissions
-    permissions = data.get("permissions")
+        if not isinstance(root, MappingNode):
+            return result
 
-    if permissions is not None:
-        result["permissions_status"] = "EXPLICIT"
+        # Workflow triggers
+        on_node = mapping_value(root, "on")
+        triggers = get_triggers(on_node)
 
-        if permissions == "write-all":
-            result["write_all"] = True
-        elif isinstance(permissions, dict):
-            result["write_permissions"] += sum(
-                1 for value in permissions.values()
-                if value == "write"
-            )
-
-            if permissions.get("id-token") == "write":
-                result["oidc_permissions"] = True
-
-    # 2. Event triggers
-    triggers = data.get("on", data.get(True, []))
-
-    if isinstance(triggers, dict):
-        result["pull_request"] = "pull_request" in triggers
-        result["pull_request_target"] = (
+        result["triggers"] = "; ".join(triggers)
+        result["has_pull_request_target"] = (
             "pull_request_target" in triggers
         )
 
-    elif isinstance(triggers, list):
-        result["pull_request"] = "pull_request" in triggers
-        result["pull_request_target"] = (
-            "pull_request_target" in triggers
+        # Workflow-level permissions
+        permission_findings = []
+        workflow_permissions = mapping_value(root, "permissions")
+
+        inspect_permissions(
+            workflow_permissions,
+            "WORKFLOW",
+            permission_findings
         )
 
-    elif isinstance(triggers, str):
-        result["pull_request"] = triggers == "pull_request"
-        result["pull_request_target"] = (
-            triggers == "pull_request_target"
-        )
+        # Jobs
+        jobs_node = mapping_value(root, "jobs")
 
-    # 3. Jobs, permissions, actions and shell commands
-    jobs = data.get("jobs", {})
+        if isinstance(jobs_node, MappingNode):
+            for job_key, job_node in jobs_node.value:
+                job_name = scalar_value(job_key) or "unknown"
 
-    if not isinstance(jobs, dict):
-        return result
-
-    for job_name, job in jobs.items():
-
-        if not isinstance(job, dict):
-            continue
-
-        # Job-level permissions
-        job_permissions = job.get("permissions")
-
-        if isinstance(job_permissions, dict):
-            result["write_permissions"] += sum(
-                1 for value in job_permissions.values()
-                if value == "write"
-            )
-
-            if job_permissions.get("id-token") == "write":
-                result["oidc_permissions"] = True
-
-        # Reusable workflow
-        reusable = job.get("uses")
-
-        if reusable:
-            classification = classify_reference(reusable)
-
-            if classification == "FULL_SHA":
-                result["reusable_workflows_sha"] += 1
-            elif classification and classification.startswith("MUTABLE"):
-                result["reusable_workflows_mutable"] += 1
-            elif classification == "UNCLASSIFIED":
-                result["unclassified_references"] += 1
-
-            result["references_evidence"].append(
-                f"Reusable workflow: {reusable} [{classification}]"
-            )
-
-        steps = job.get("steps", [])
-
-        if not isinstance(steps, list):
-            continue
-
-        for step in steps:
-
-            if not isinstance(step, dict):
-                continue
-
-            # Step-level action references
-            reference = step.get("uses")
-
-            if reference:
-                classification = classify_reference(reference)
-
-                if classification == "FULL_SHA":
-                    result["step_actions_sha"] += 1
-                elif classification and classification.startswith("MUTABLE"):
-                    result["step_actions_mutable"] += 1
-                elif classification == "UNCLASSIFIED":
-                    result["unclassified_references"] += 1
-
-                result["references_evidence"].append(
-                    f"Action: {reference} [{classification}]"
+                # Job-level permissions
+                job_permissions = mapping_value(
+                    job_node, "permissions"
                 )
 
-            # Inspect shell commands for possible injection
-            run_command = step.get("run", "")
-
-            if isinstance(run_command, str):
-                expressions = re.findall(
-                    r"\$\{\{\s*github\.(event|head_ref|ref|sha)[^}]*\}\}",
-                    run_command
-                )
-
-                for expression in expressions:
-                    result["untrusted_shell_expressions"] += 1
-                    result["injection_evidence"].append(
-                        run_command.strip()
+                if job_permissions is not None:
+                    inspect_permissions(
+                        job_permissions,
+                        f"JOB:{job_name}",
+                        permission_findings
                     )
 
-    # 4. Search workflow text for credential references
-    text = yaml.dump(data)
+                # Reusable workflow references
+                job_uses = mapping_value(job_node, "uses")
 
-    result["secret_references"] = len(
-        re.findall(r"\$\{\{\s*secrets\.", text)
-    )
+                if job_uses is not None:
+                    reference = scalar_value(job_uses)
+                    classification = classify_reference(reference)
 
-    result["github_token_references"] = len(
-        re.findall(r"GITHUB_TOKEN", text)
-    )
+                    if classification == "FULL_SHA":
+                        result["reusable_sha"] += 1
+                    elif classification == "MUTABLE_TAG_OR_BRANCH":
+                        result["reusable_mutable"] += 1
+                    else:
+                        result["reusable_other"] += 1
+
+                    result["reference_evidence"] += (
+                        f"Reusable workflow: {reference} "
+                        f"[{classification}] "
+                        f"(line {get_line(job_uses)}) | "
+                    )
+
+                # Step-level actions
+                steps_node = mapping_value(job_node, "steps")
+
+                if isinstance(steps_node, SequenceNode):
+                    for step in steps_node.value:
+                        uses_node = mapping_value(step, "uses")
+
+                        if uses_node is not None:
+                            reference = scalar_value(uses_node)
+                            classification = classify_reference(
+                                reference
+                            )
+
+                            if classification == "FULL_SHA":
+                                result["step_actions_sha"] += 1
+                            elif classification == "MUTABLE_TAG_OR_BRANCH":
+                                result["step_actions_mutable"] += 1
+                            else:
+                                result["step_actions_other"] += 1
+
+                            result["reference_evidence"] += (
+                                f"Action: {reference} "
+                                f"[{classification}] "
+                                f"(line {get_line(uses_node)}) | "
+                            )
+
+                        # Inspect shell commands for possible injection
+                        run_node = mapping_value(step, "run")
+
+                        if run_node is not None:
+                            command = scalar_value(run_node) or ""
+
+                            for pattern in UNTRUSTED_PATTERNS:
+                                matches = re.findall(
+                                    pattern,
+                                    command,
+                                    flags=re.IGNORECASE
+                                )
+
+                                if matches:
+                                    evidence = (
+                                        f"Job {job_name}, "
+                                        f"line {get_line(run_node)}: "
+                                        f"possible untrusted expression "
+                                        f"matching {pattern}"
+                                    )
+
+                                    result[
+                                        "potential_injection_findings"
+                                    ] += evidence + " | "
+
+                                    result["injection_evidence"] += (
+                                        command.replace("\n", " ")[:500]
+                                        + " | "
+                                    )
+                                    break
+
+        result["permissions_findings"] = " | ".join(
+            permission_findings
+        )
+
+        # Count references in the original text.
+        result["secret_references"] = len(
+            re.findall(r"\$\{\{\s*secrets\.", content)
+        )
+
+        result["github_token_references"] = len(
+            re.findall(r"GITHUB_TOKEN", content, re.IGNORECASE)
+        )
+
+    except Exception as error:
+        result["parse_error"] = str(error)
 
     return result
 
 
-def analyze_all():
-    workflow_results = []
+def main():
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    for root, directories, files in os.walk(SNAPSHOT_DIR):
+    workflow_files = list(SNAPSHOT_DIR.rglob("*.yml"))
+    workflow_files += list(SNAPSHOT_DIR.rglob("*.yaml"))
 
-        for filename in files:
+    results = []
 
-            if not filename.lower().endswith((".yml", ".yaml")):
-                continue
+    for file_path in workflow_files:
+        results.append(inspect_workflow(file_path))
 
-            file_path = os.path.join(root, filename)
+    if not results:
+        print("No workflow files found.")
+        return
 
-            relative_path = os.path.relpath(
-                file_path, SNAPSHOT_DIR
-            )
+    fieldnames = list(results[0].keys())
 
-            parts = relative_path.split(os.sep)
+    with OUTPUT_FILE.open(
+        "w",
+        newline="",
+        encoding="utf-8-sig"
+    ) as csv_file:
+        writer = csv.DictWriter(
+            csv_file,
+            fieldnames=fieldnames
+        )
+        writer.writeheader()
+        writer.writerows(results)
 
-            if len(parts) < 3:
-                continue
-
-            repository = parts[0]
-            snapshot = parts[1]
-
-            data = load_yaml(file_path)
-
-            if data is None:
-                continue
-
-            metrics = inspect_workflow(data)
-
-            row = {
-                "repository": repository,
-                "snapshot": snapshot,
-                "workflow": os.path.relpath(
-                    file_path, SNAPSHOT_DIR
-                ),
-                **metrics
-            }
-
-            workflow_results.append(row)
-
-    # Save workflow-level results
-    output_file = os.path.join(
-        RESULTS_DIR, "pilot-analysis.csv"
+    errors = sum(
+        1 for row in results if row["parse_error"]
     )
 
-    columns = [
-        "repository", "snapshot", "workflow",
-        "step_actions_sha", "step_actions_mutable",
-        "reusable_workflows_sha",
-        "reusable_workflows_mutable",
-        "unclassified_references",
-        "permissions_status", "write_permissions",
-        "write_all", "pull_request",
-        "pull_request_target",
-        "untrusted_shell_expressions",
-        "secret_references", "github_token_references",
-        "oidc_permissions",
-        "references_evidence", "injection_evidence"
-    ]
-
-    with open(output_file, "w", newline="", encoding="utf-8-sig") as file:
-        writer = csv.DictWriter(file, fieldnames=columns)
-        writer.writeheader()
-
-        for row in workflow_results:
-            row["references_evidence"] = " | ".join(
-                row["references_evidence"]
-            )
-            row["injection_evidence"] = " | ".join(
-                row["injection_evidence"]
-            )
-            writer.writerow(row)
-
-    print(f"\nAnalyzed {len(workflow_results)} workflow snapshots.")
-    print(f"Results saved to {output_file}")
+    print(f"Analyzed {len(results)} workflow snapshots.")
+    print(f"Parsing errors: {errors}")
+    print(f"Results saved to {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
-    analyze_all()
+    main()
