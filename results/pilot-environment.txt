@@ -1,0 +1,11 @@
+﻿Pilot environment
+Date: 2026-12-23 17:11:32
+
+Python:
+Python 3.14.3
+
+PyYAML:
+Version: 6.0.5
+
+zizmor:
+Version: 1.33.1
