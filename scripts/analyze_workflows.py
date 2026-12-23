@@ -210,7 +210,6 @@ def inspect_workflow(file_path):
                         permission_findings
                     )
 
-                # Reusable workflow references
 
                 # Reusable workflow references
                 job_uses = mapping_value(job_node, "uses")
@@ -231,6 +230,7 @@ def inspect_workflow(file_path):
                         f"[{classification}] "
                         f"(line {get_line(job_uses)}) | "
                     )
+
 
 
                 # Step-level actions

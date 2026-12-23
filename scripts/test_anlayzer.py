@@ -50,6 +50,15 @@ def main():
         workflow_path.write_text(fixture, encoding="utf-8")
 
         result = analyzer.inspect_workflow(workflow_path)
+        safe_fixture = fixture.replace(
+            'echo "${{ github.event.pull_request.title }}"',
+            'echo "hello world"'
+        )
+
+        safe_path = repo_path / "safe-test.yml"
+        safe_path.write_text(safe_fixture, encoding="utf-8")
+
+        safe_result = analyzer.inspect_workflow(safe_path)
 
         checks = {
             "One full SHA action": result["step_actions_sha"] == 1,
@@ -72,6 +81,9 @@ def main():
             ),
             "Secret reference detected": (
                 result["secret_references"] == 1
+            ),
+            "Benign shell command not flagged": (
+                safe_result["potential_injection_findings"] == ""
             ),
             "GITHUB_TOKEN reference detected": (
                 result["github_token_references"] == 1
