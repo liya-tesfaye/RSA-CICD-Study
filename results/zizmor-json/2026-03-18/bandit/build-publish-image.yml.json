@@ -1,0 +1,70 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "build-and-publish"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 27,
+              "column": 6
+            },
+            "end_point": {
+              "row": 30,
+              "column": 83
+            },
+            "offset_span": {
+              "start": 649,
+              "end": 847
+            }
+          },
+          "feature": "name: Check out the repo\r\n      uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6\r\n      with:\r\n        ref: ${{ github.event_name == 'release' && github.ref || env.RELEASE_TAG }}",
+          "comments": [
+            "# v6"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Stdin": {}
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  }
+]

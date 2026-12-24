@@ -1,0 +1,1088 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 19,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 510,
+              "end": 535
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Stdin": {}
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 6
+            },
+            "end_point": {
+              "row": 34,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1103,
+              "end": 1128
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Stdin": {}
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 0
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 246,
+              "end": 1518
+            }
+          },
+          "feature": "name: detect-secrets-pypi\r\n\r\non:\r\n  push:\r\n    tags:\r\n      - v*\r\n\r\njobs:\r\n\r\n  tox:\r\n    runs-on: ${{ matrix.os }}\r\n    strategy:\r\n      matrix:\r\n        os: [ubuntu-latest, macos-latest]\r\n        python: ['3.9', '3.10', '3.11', '3.12', '3.13']\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - uses: actions/setup-python@v5\r\n      with:\r\n        python-version: ${{ matrix.python }}\r\n    - run: python -m pip install --upgrade setuptools pip tox virtualenv\r\n    # Run tox only for the installed py version on the runner as outlined in the python matrix\r\n    # Ensures the correct py version is installed and tested as opposed to 'tox' which attempts to run for all py versions in tox.ini\r\n    - run: tox -e py\r\n    - run: tox -e mypy\r\n\r\n  deploy:\r\n    # Run tests beforing deploying to pypi\r\n    needs: tox\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - name: Set up Python\r\n      uses: actions/setup-python@v5\r\n      with:\r\n        python-version: 3.13\r\n    - name: Install dependencies\r\n      run: pip install wheel\r\n    - name: Build package\r\n      run: python setup.py sdist bdist_wheel\r\n    - name: Publish package\r\n      uses: pypa/gh-action-pypi-publish@release/v1\r\n      with:\r\n        password: ${{ secrets.pypi_password }}\r\n\r\n",
+          "comments": [
+            "# Run tox only for the installed py version on the runner as outlined in the python matrix",
+            "# Ensures the correct py version is installed and tested as opposed to 'tox' which attempts to run for all py versions in tox.ini",
+            "# Run tests beforing deploying to pypi"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 27,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 325,
+              "end": 982
+            }
+          },
+          "feature": "  tox:\r\n    runs-on: ${{ matrix.os }}\r\n    strategy:\r\n      matrix:\r\n        os: [ubuntu-latest, macos-latest]\r\n        python: ['3.9', '3.10', '3.11', '3.12', '3.13']\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - uses: actions/setup-python@v5\r\n      with:\r\n        python-version: ${{ matrix.python }}\r\n    - run: python -m pip install --upgrade setuptools pip tox virtualenv\r\n    # Run tox only for the installed py version on the runner as outlined in the python matrix\r\n    # Ensures the correct py version is installed and tested as opposed to 'tox' which attempts to run for all py versions in tox.ini\r\n    - run: tox -e py\r\n    - run: tox -e mypy",
+          "comments": [
+            "# Run tox only for the installed py version on the runner as outlined in the python matrix",
+            "# Ensures the correct py version is installed and tested as opposed to 'tox' which attempts to run for all py versions in tox.ini"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 12,
+              "column": 2
+            },
+            "end_point": {
+              "row": 27,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 325,
+              "end": 982
+            }
+          },
+          "feature": "  tox:\r\n    runs-on: ${{ matrix.os }}\r\n    strategy:\r\n      matrix:\r\n        os: [ubuntu-latest, macos-latest]\r\n        python: ['3.9', '3.10', '3.11', '3.12', '3.13']\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - uses: actions/setup-python@v5\r\n      with:\r\n        python-version: ${{ matrix.python }}\r\n    - run: python -m pip install --upgrade setuptools pip tox virtualenv\r\n    # Run tox only for the installed py version on the runner as outlined in the python matrix\r\n    # Ensures the correct py version is installed and tested as opposed to 'tox' which attempts to run for all py versions in tox.ini\r\n    - run: tox -e py\r\n    - run: tox -e mypy",
+          "comments": [
+            "# Run tox only for the installed py version on the runner as outlined in the python matrix",
+            "# Ensures the correct py version is installed and tested as opposed to 'tox' which attempts to run for all py versions in tox.ini"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 2
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 988,
+              "end": 1518
+            }
+          },
+          "feature": "  deploy:\r\n    # Run tests beforing deploying to pypi\r\n    needs: tox\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - name: Set up Python\r\n      uses: actions/setup-python@v5\r\n      with:\r\n        python-version: 3.13\r\n    - name: Install dependencies\r\n      run: pip install wheel\r\n    - name: Build package\r\n      run: python setup.py sdist bdist_wheel\r\n    - name: Publish package\r\n      uses: pypa/gh-action-pypi-publish@release/v1\r\n      with:\r\n        password: ${{ secrets.pypi_password }}\r\n\r\n",
+          "comments": [
+            "# Run tests beforing deploying to pypi"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 2
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 988,
+              "end": 1518
+            }
+          },
+          "feature": "  deploy:\r\n    # Run tests beforing deploying to pypi\r\n    needs: tox\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n    - uses: actions/checkout@v4\r\n    - name: Set up Python\r\n      uses: actions/setup-python@v5\r\n      with:\r\n        python-version: 3.13\r\n    - name: Install dependencies\r\n      run: pip install wheel\r\n    - name: Build package\r\n      run: python setup.py sdist bdist_wheel\r\n    - name: Publish package\r\n      uses: pypa/gh-action-pypi-publish@release/v1\r\n      with:\r\n        password: ${{ secrets.pypi_password }}\r\n\r\n",
+          "comments": [
+            "# Run tests beforing deploying to pypi"
+          ]
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "use-trusted-publishing",
+    "desc": "prefer trusted publishing for authentication",
+    "url": "https://docs.zizmor.sh/audits/#use-trusted-publishing",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Informational",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1380,
+              "end": 1518
+            }
+          },
+          "feature": "name: Publish package\r\n      uses: pypa/gh-action-pypi-publish@release/v1\r\n      with:\r\n        password: ${{ secrets.pypi_password }}\r\n\r\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 6
+            },
+            "end_point": {
+              "row": 44,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 1409,
+              "end": 1453
+            }
+          },
+          "feature": "      uses: pypa/gh-action-pypi-publish@release/v1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "uses a manually-configured credential instead of Trusted Publishing",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "password"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 46,
+              "column": 8
+            },
+            "end_point": {
+              "row": 46,
+              "column": 46
+            },
+            "offset_span": {
+              "start": 1476,
+              "end": 1514
+            }
+          },
+          "feature": "        password: ${{ secrets.pypi_password }}",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 6
+            },
+            "end_point": {
+              "row": 19,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 510,
+              "end": 535
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 12
+            },
+            "end_point": {
+              "row": 19,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 516,
+              "end": 535
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 6
+            },
+            "end_point": {
+              "row": 22,
+              "column": 44
+            },
+            "offset_span": {
+              "start": 543,
+              "end": 631
+            }
+          },
+          "feature": "uses: actions/setup-python@v5\r\n      with:\r\n        python-version: ${{ matrix.python }}",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "tox"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 12
+            },
+            "end_point": {
+              "row": 20,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 549,
+              "end": 572
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 6
+            },
+            "end_point": {
+              "row": 34,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1103,
+              "end": 1128
+            }
+          },
+          "feature": "uses: actions/checkout@v4",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 12
+            },
+            "end_point": {
+              "row": 34,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 1109,
+              "end": 1128
+            }
+          },
+          "feature": "actions/checkout@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 35,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 28
+            },
+            "offset_span": {
+              "start": 1136,
+              "end": 1235
+            }
+          },
+          "feature": "name: Set up Python\r\n      uses: actions/setup-python@v5\r\n      with:\r\n        python-version: 3.13",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v5"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 12
+            },
+            "end_point": {
+              "row": 36,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 1169,
+              "end": 1192
+            }
+          },
+          "feature": "actions/setup-python@v5",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 43,
+              "column": 6
+            },
+            "end_point": {
+              "row": 48,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 1380,
+              "end": 1518
+            }
+          },
+          "feature": "name: Publish package\r\n      uses: pypa/gh-action-pypi-publish@release/v1\r\n      with:\r\n        password: ${{ secrets.pypi_password }}\r\n\r\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "deploy"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 4
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "pypa/gh-action-pypi-publish@release/v1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 44,
+              "column": 12
+            },
+            "end_point": {
+              "row": 44,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 1415,
+              "end": 1453
+            }
+          },
+          "feature": "pypa/gh-action-pypi-publish@release/v1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

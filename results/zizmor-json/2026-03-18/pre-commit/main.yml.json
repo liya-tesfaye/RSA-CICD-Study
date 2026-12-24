@@ -1,0 +1,427 @@
+[
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 24,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 527
+            }
+          },
+          "feature": "name: main\r\n\r\non:\r\n  push:\r\n    branches: [main, test-me-*]\r\n    tags: '*'\r\n  pull_request:\r\n\r\nconcurrency:\r\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\r\n  cancel-in-progress: true\r\n\r\njobs:\r\n  main-windows:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\"]'\r\n      os: windows-latest\r\n  main-linux:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\", \"py311\", \"py312\", \"py313\"]'\r\n      os: ubuntu-latest\r\n\r\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-windows"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 17,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 221,
+              "end": 358
+            }
+          },
+          "feature": "  main-windows:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\"]'\r\n      os: windows-latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-windows"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 17,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 221,
+              "end": 358
+            }
+          },
+          "feature": "  main-windows:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\"]'\r\n      os: windows-latest",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-linux"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 2
+            },
+            "end_point": {
+              "row": 24,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 362,
+              "end": 527
+            }
+          },
+          "feature": "  main-linux:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\", \"py311\", \"py312\", \"py313\"]'\r\n      os: ubuntu-latest\r\n\r\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-linux"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 2
+            },
+            "end_point": {
+              "row": 24,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 362,
+              "end": 527
+            }
+          },
+          "feature": "  main-linux:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\", \"py311\", \"py312\", \"py313\"]'\r\n      os: ubuntu-latest\r\n\r\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-windows"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 17,
+              "column": 24
+            },
+            "offset_span": {
+              "start": 221,
+              "end": 358
+            }
+          },
+          "feature": "  main-windows:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\"]'\r\n      os: windows-latest",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-windows"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "asottile/workflows/.github/workflows/tox.yml@v1.8.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 14,
+              "column": 10
+            },
+            "end_point": {
+              "row": 14,
+              "column": 61
+            },
+            "offset_span": {
+              "start": 246,
+              "end": 297
+            }
+          },
+          "feature": "asottile/workflows/.github/workflows/tox.yml@v1.8.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-linux"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 2
+            },
+            "end_point": {
+              "row": 24,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 362,
+              "end": 527
+            }
+          },
+          "feature": "  main-linux:\r\n    uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1\r\n    with:\r\n      env: '[\"py310\", \"py311\", \"py312\", \"py313\"]'\r\n      os: ubuntu-latest\r\n\r\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "main-linux"
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "asottile/workflows/.github/workflows/tox.yml@v1.8.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 10
+            },
+            "end_point": {
+              "row": 19,
+              "column": 61
+            },
+            "offset_span": {
+              "start": 385,
+              "end": 436
+            }
+          },
+          "feature": "asottile/workflows/.github/workflows/tox.yml@v1.8.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

@@ -1,0 +1,1055 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 347,
+              "end": 409
+            }
+          },
+          "feature": "uses: actions/checkout@v3\r\n      with:\r\n        fetch-depth: 0",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Stdin": {}
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": []
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 0,
+              "column": 0
+            },
+            "end_point": {
+              "row": 85,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 0,
+              "end": 2720
+            }
+          },
+          "feature": "name: languages\r\n\r\non:\r\n  push:\r\n    branches: [main, test-me-*]\r\n    tags: '*'\r\n  pull_request:\r\n\r\nconcurrency:\r\n  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}\r\n  cancel-in-progress: true\r\n\r\njobs:\r\n  vars:\r\n    runs-on: ubuntu-latest\r\n    outputs:\r\n      languages: ${{ steps.vars.outputs.languages }}\r\n    steps:\r\n    - uses: actions/checkout@v3\r\n      with:\r\n        fetch-depth: 0\r\n    - uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'\r\n    - name: install deps\r\n      run: python -mpip install -e . -r requirements-dev.txt\r\n    - name: vars\r\n      run: testing/languages ${{ github.event_name == 'push' && '--all' || '' }}\r\n      id: vars\r\n  language:\r\n    needs: [vars]\r\n    runs-on: ${{ matrix.os }}\r\n    if: needs.vars.outputs.languages != '[]'\r\n    strategy:\r\n      fail-fast: false\r\n      matrix:\r\n        include: ${{ fromJSON(needs.vars.outputs.languages) }}\r\n    steps:\r\n    - uses: asottile/workflows/.github/actions/fast-checkout@v1.8.1\r\n    - uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'\r\n\r\n    - run: echo \"$CONDA\\Scripts\" >> \"$GITHUB_PATH\"\r\n      shell: bash\r\n      if: matrix.os == 'windows-latest' && matrix.language == 'conda'\r\n    - run: testing/get-coursier.sh\r\n      shell: bash\r\n      if: matrix.language == 'coursier'\r\n    - run: testing/get-dart.sh\r\n      shell: bash\r\n      if: matrix.language == 'dart'\r\n    - run: |\r\n        sudo apt-get update\r\n        sudo apt-get install -y --no-install-recommends \\\r\n          lua5.3 \\\r\n          liblua5.3-dev \\\r\n          luarocks\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'lua'\r\n    - run: |\r\n        echo 'C:\\Strawberry\\perl\\bin' >> \"$GITHUB_PATH\"\r\n        echo 'C:\\Strawberry\\perl\\site\\bin' >> \"$GITHUB_PATH\"\r\n        echo 'C:\\Strawberry\\c\\bin' >> \"$GITHUB_PATH\"\r\n      shell: bash\r\n      if: matrix.os == 'windows-latest' && matrix.language == 'perl'\r\n    - uses: haskell/actions/setup@v2\r\n      if: matrix.language == 'haskell'\r\n    - uses: r-lib/actions/setup-r@v2\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'r'\r\n\r\n    - name: install deps\r\n      run: python -mpip install -e . -r requirements-dev.txt\r\n    - name: run tests\r\n      run: coverage run -m pytest tests/languages/${{ matrix.language }}_test.py\r\n    - name: check coverage\r\n      run: coverage report --include pre_commit/languages/${{ matrix.language }}.py,tests/languages/${{ matrix.language }}_test.py\r\n  collector:\r\n    needs: [language]\r\n    if: always()\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n    - name: check for failures\r\n      if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')\r\n      run: echo job failed && exit 1\r\n\r\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 28,
+              "column": 14
+            },
+            "offset_span": {
+              "start": 226,
+              "end": 695
+            }
+          },
+          "feature": "  vars:\r\n    runs-on: ubuntu-latest\r\n    outputs:\r\n      languages: ${{ steps.vars.outputs.languages }}\r\n    steps:\r\n    - uses: actions/checkout@v3\r\n      with:\r\n        fetch-depth: 0\r\n    - uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'\r\n    - name: install deps\r\n      run: python -mpip install -e . -r requirements-dev.txt\r\n    - name: vars\r\n      run: testing/languages ${{ github.event_name == 'push' && '--all' || '' }}\r\n      id: vars",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 13,
+              "column": 2
+            },
+            "end_point": {
+              "row": 28,
+              "column": 14
+            },
+            "offset_span": {
+              "start": 226,
+              "end": 695
+            }
+          },
+          "feature": "  vars:\r\n    runs-on: ubuntu-latest\r\n    outputs:\r\n      languages: ${{ steps.vars.outputs.languages }}\r\n    steps:\r\n    - uses: actions/checkout@v3\r\n      with:\r\n        fetch-depth: 0\r\n    - uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'\r\n    - name: install deps\r\n      run: python -mpip install -e . -r requirements-dev.txt\r\n    - name: vars\r\n      run: testing/languages ${{ github.event_name == 'push' && '--all' || '' }}\r\n      id: vars",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 2
+            },
+            "end_point": {
+              "row": 75,
+              "column": 130
+            },
+            "offset_span": {
+              "start": 699,
+              "end": 2463
+            }
+          },
+          "feature": "  language:\r\n    needs: [vars]\r\n    runs-on: ${{ matrix.os }}\r\n    if: needs.vars.outputs.languages != '[]'\r\n    strategy:\r\n      fail-fast: false\r\n      matrix:\r\n        include: ${{ fromJSON(needs.vars.outputs.languages) }}\r\n    steps:\r\n    - uses: asottile/workflows/.github/actions/fast-checkout@v1.8.1\r\n    - uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'\r\n\r\n    - run: echo \"$CONDA\\Scripts\" >> \"$GITHUB_PATH\"\r\n      shell: bash\r\n      if: matrix.os == 'windows-latest' && matrix.language == 'conda'\r\n    - run: testing/get-coursier.sh\r\n      shell: bash\r\n      if: matrix.language == 'coursier'\r\n    - run: testing/get-dart.sh\r\n      shell: bash\r\n      if: matrix.language == 'dart'\r\n    - run: |\r\n        sudo apt-get update\r\n        sudo apt-get install -y --no-install-recommends \\\r\n          lua5.3 \\\r\n          liblua5.3-dev \\\r\n          luarocks\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'lua'\r\n    - run: |\r\n        echo 'C:\\Strawberry\\perl\\bin' >> \"$GITHUB_PATH\"\r\n        echo 'C:\\Strawberry\\perl\\site\\bin' >> \"$GITHUB_PATH\"\r\n        echo 'C:\\Strawberry\\c\\bin' >> \"$GITHUB_PATH\"\r\n      shell: bash\r\n      if: matrix.os == 'windows-latest' && matrix.language == 'perl'\r\n    - uses: haskell/actions/setup@v2\r\n      if: matrix.language == 'haskell'\r\n    - uses: r-lib/actions/setup-r@v2\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'r'\r\n\r\n    - name: install deps\r\n      run: python -mpip install -e . -r requirements-dev.txt\r\n    - name: run tests\r\n      run: coverage run -m pytest tests/languages/${{ matrix.language }}_test.py\r\n    - name: check coverage\r\n      run: coverage report --include pre_commit/languages/${{ matrix.language }}.py,tests/languages/${{ matrix.language }}_test.py",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 29,
+              "column": 2
+            },
+            "end_point": {
+              "row": 75,
+              "column": 130
+            },
+            "offset_span": {
+              "start": 699,
+              "end": 2463
+            }
+          },
+          "feature": "  language:\r\n    needs: [vars]\r\n    runs-on: ${{ matrix.os }}\r\n    if: needs.vars.outputs.languages != '[]'\r\n    strategy:\r\n      fail-fast: false\r\n      matrix:\r\n        include: ${{ fromJSON(needs.vars.outputs.languages) }}\r\n    steps:\r\n    - uses: asottile/workflows/.github/actions/fast-checkout@v1.8.1\r\n    - uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'\r\n\r\n    - run: echo \"$CONDA\\Scripts\" >> \"$GITHUB_PATH\"\r\n      shell: bash\r\n      if: matrix.os == 'windows-latest' && matrix.language == 'conda'\r\n    - run: testing/get-coursier.sh\r\n      shell: bash\r\n      if: matrix.language == 'coursier'\r\n    - run: testing/get-dart.sh\r\n      shell: bash\r\n      if: matrix.language == 'dart'\r\n    - run: |\r\n        sudo apt-get update\r\n        sudo apt-get install -y --no-install-recommends \\\r\n          lua5.3 \\\r\n          liblua5.3-dev \\\r\n          luarocks\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'lua'\r\n    - run: |\r\n        echo 'C:\\Strawberry\\perl\\bin' >> \"$GITHUB_PATH\"\r\n        echo 'C:\\Strawberry\\perl\\site\\bin' >> \"$GITHUB_PATH\"\r\n        echo 'C:\\Strawberry\\c\\bin' >> \"$GITHUB_PATH\"\r\n      shell: bash\r\n      if: matrix.os == 'windows-latest' && matrix.language == 'perl'\r\n    - uses: haskell/actions/setup@v2\r\n      if: matrix.language == 'haskell'\r\n    - uses: r-lib/actions/setup-r@v2\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'r'\r\n\r\n    - name: install deps\r\n      run: python -mpip install -e . -r requirements-dev.txt\r\n    - name: run tests\r\n      run: coverage run -m pytest tests/languages/${{ matrix.language }}_test.py\r\n    - name: check coverage\r\n      run: coverage report --include pre_commit/languages/${{ matrix.language }}.py,tests/languages/${{ matrix.language }}_test.py",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "collector"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 2
+            },
+            "end_point": {
+              "row": 85,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2467,
+              "end": 2720
+            }
+          },
+          "feature": "  collector:\r\n    needs: [language]\r\n    if: always()\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n    - name: check for failures\r\n      if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')\r\n      run: echo job failed && exit 1\r\n\r\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "collector"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 76,
+              "column": 2
+            },
+            "end_point": {
+              "row": 85,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 2467,
+              "end": 2720
+            }
+          },
+          "feature": "  collector:\r\n    needs: [language]\r\n    if: always()\r\n    runs-on: ubuntu-latest\r\n    steps:\r\n    - name: check for failures\r\n      if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')\r\n      run: echo job failed && exit 1\r\n\r\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 6
+            },
+            "end_point": {
+              "row": 20,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 347,
+              "end": 409
+            }
+          },
+          "feature": "uses: actions/checkout@v3\r\n      with:\r\n        fetch-depth: 0",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 18,
+              "column": 12
+            },
+            "end_point": {
+              "row": 18,
+              "column": 31
+            },
+            "offset_span": {
+              "start": 353,
+              "end": 372
+            }
+          },
+          "feature": "actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 6
+            },
+            "end_point": {
+              "row": 23,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 417,
+              "end": 491
+            }
+          },
+          "feature": "uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "vars"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 21,
+              "column": 12
+            },
+            "end_point": {
+              "row": 21,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 423,
+              "end": 446
+            }
+          },
+          "feature": "actions/setup-python@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 6
+            },
+            "end_point": {
+              "row": 38,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 942,
+              "end": 1003
+            }
+          },
+          "feature": "uses: asottile/workflows/.github/actions/fast-checkout@v1.8.1",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "asottile/workflows/.github/actions/fast-checkout@v1.8.1"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 38,
+              "column": 12
+            },
+            "end_point": {
+              "row": 38,
+              "column": 67
+            },
+            "offset_span": {
+              "start": 948,
+              "end": 1003
+            }
+          },
+          "feature": "asottile/workflows/.github/actions/fast-checkout@v1.8.1",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 6
+            },
+            "end_point": {
+              "row": 41,
+              "column": 30
+            },
+            "offset_span": {
+              "start": 1011,
+              "end": 1085
+            }
+          },
+          "feature": "uses: actions/setup-python@v4\r\n      with:\r\n        python-version: '3.10'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@v4"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 39,
+              "column": 12
+            },
+            "end_point": {
+              "row": 39,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 1017,
+              "end": 1040
+            }
+          },
+          "feature": "actions/setup-python@v4",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 6
+            },
+            "end_point": {
+              "row": 66,
+              "column": 38
+            },
+            "offset_span": {
+              "start": 1934,
+              "end": 2004
+            }
+          },
+          "feature": "uses: haskell/actions/setup@v2\r\n      if: matrix.language == 'haskell'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 7
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "haskell/actions/setup@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 65,
+              "column": 12
+            },
+            "end_point": {
+              "row": 65,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 1940,
+              "end": 1964
+            }
+          },
+          "feature": "haskell/actions/setup@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 6
+            },
+            "end_point": {
+              "row": 68,
+              "column": 64
+            },
+            "offset_span": {
+              "start": 2012,
+              "end": 2108
+            }
+          },
+          "feature": "uses: r-lib/actions/setup-r@v2\r\n      if: matrix.os == 'ubuntu-latest' && matrix.language == 'r'",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "language"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 8
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "r-lib/actions/setup-r@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 67,
+              "column": 12
+            },
+            "end_point": {
+              "row": 67,
+              "column": 36
+            },
+            "offset_span": {
+              "start": 2018,
+              "end": 2042
+            }
+          },
+          "feature": "r-lib/actions/setup-r@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

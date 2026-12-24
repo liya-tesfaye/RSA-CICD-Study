@@ -1,0 +1,122 @@
+[
+  {
+    "ident": "misfeature",
+    "desc": "usage of GitHub Actions misfeatures",
+    "url": "https://docs.zizmor.sh/audits/#misfeature",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this action",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405"
+              }
+            }
+          },
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 30,
+              "column": 14
+            },
+            "end_point": {
+              "row": 30,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 995,
+              "end": 1056
+            }
+          },
+          "feature": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "comments": [
+            "# v6.2.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "installs packages in a brittle manner",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "lint"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "pip-install"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 34,
+              "column": 10
+            },
+            "end_point": {
+              "row": 34,
+              "column": 39
+            },
+            "offset_span": {
+              "start": 1157,
+              "end": 1186
+            }
+          },
+          "feature": "          pip-install: -e . --group tox",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

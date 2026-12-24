@@ -1,0 +1,209 @@
+[
+  {
+    "ident": "dangerous-triggers",
+    "desc": "use of fundamentally insecure workflow trigger",
+    "url": "https://docs.zizmor.sh/audits/#dangerous-triggers",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this workflow",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 2,
+              "column": 0
+            },
+            "end_point": {
+              "row": 5,
+              "column": 22
+            },
+            "offset_span": {
+              "start": 29,
+              "end": 103
+            }
+          },
+          "feature": "on:\r\n  workflow_run:\r\n    workflows: [diff-shades]\r\n    types: [completed]",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "workflow_run is almost always used insecurely",
+          "route": {
+            "route": [
+              {
+                "Key": "on"
+              },
+              {
+                "Key": "workflow_run"
+              }
+            ]
+          },
+          "feature_kind": "KeyOnly",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 3,
+              "column": 2
+            },
+            "end_point": {
+              "row": 3,
+              "column": 14
+            },
+            "offset_span": {
+              "start": 36,
+              "end": 48
+            }
+          },
+          "feature": "workflow_run",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "misfeature",
+    "desc": "usage of GitHub Actions misfeatures",
+    "url": "https://docs.zizmor.sh/audits/#misfeature",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this action",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405"
+              }
+            }
+          },
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 32,
+              "column": 14
+            },
+            "end_point": {
+              "row": 32,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 981,
+              "end": 1042
+            }
+          },
+          "feature": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "comments": [
+            "# v6.2.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "installs packages in a brittle manner",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "comment"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 2
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "pip-install"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 36,
+              "column": 10
+            },
+            "end_point": {
+              "row": 36,
+              "column": 50
+            },
+            "offset_span": {
+              "start": 1143,
+              "end": 1183
+            }
+          },
+          "feature": "          pip-install: --group diff-shades-comment",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

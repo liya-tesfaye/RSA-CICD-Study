@@ -1,0 +1,242 @@
+[
+  {
+    "ident": "misfeature",
+    "desc": "usage of GitHub Actions misfeatures",
+    "url": "https://docs.zizmor.sh/audits/#misfeature",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this action",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405"
+              }
+            }
+          },
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 54,
+              "column": 14
+            },
+            "end_point": {
+              "row": 54,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 1536,
+              "end": 1597
+            }
+          },
+          "feature": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "comments": [
+            "# v6.2.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "installs packages in a brittle manner",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "pip-install"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 59,
+              "column": 10
+            },
+            "end_point": {
+              "row": 59,
+              "column": 34
+            },
+            "offset_span": {
+              "start": 1755,
+              "end": 1779
+            }
+          },
+          "feature": "          pip-install: --group tox",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "misfeature",
+    "desc": "usage of GitHub Actions misfeatures",
+    "url": "https://docs.zizmor.sh/audits/#misfeature",
+    "determinations": {
+      "confidence": "High",
+      "severity": "Low",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this action",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "uvloop"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405"
+              }
+            }
+          },
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 115,
+              "column": 14
+            },
+            "end_point": {
+              "row": 115,
+              "column": 75
+            },
+            "offset_span": {
+              "start": 3682,
+              "end": 3743
+            }
+          },
+          "feature": "actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+          "comments": [
+            "# v6.2.0"
+          ]
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "installs packages in a brittle manner",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "uvloop"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "with"
+              },
+              {
+                "Key": "pip-install"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 119,
+              "column": 10
+            },
+            "end_point": {
+              "row": 119,
+              "column": 35
+            },
+            "offset_span": {
+              "start": 3844,
+              "end": 3869
+            }
+          },
+          "feature": "          pip-install: -e .[uvloop]",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]

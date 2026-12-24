@@ -1,0 +1,1404 @@
+ZIZMOR VERSION: 1.33.1
+
+========================================
+REPOSITORY: bandit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\bandit\2026-03-18\.github\workflows\build-publish-image.yml
+EXIT CODE: 13
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:28:7
+   |
+28 |       - name: Check out the repo
+   |  _______^
+29 | |       uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3 # v6
+30 | |       with:
+31 | |         ref: ${{ github.event_name == 'release' && github.ref || env.RELEASE_TAG }}
+   | |___________________________________________________________________________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+7 findings (6 suppressed): 0 informational, 0 low, 1 medium, 0 high
+
+
+========================================
+REPOSITORY: bandit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\bandit\2026-03-18\.github\workflows\dependency-review.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:11:9
+   |
+11 |         - name: Checkout repository
+   |  _________^
+12 | |         uses: actions/checkout@v6
+   | |_________________________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:12:15
+   |
+12 |         uses: actions/checkout@v6
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:14:15
+   |
+14 |         uses: actions/dependency-review-action@v4
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+5 findings (2 suppressed): 0 informational, 1 low, 0 medium, 2 high
+
+
+========================================
+REPOSITORY: bandit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\bandit\2026-03-18\.github\workflows\publish-to-pypi.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:13:7
+   |
+13 |       - uses: actions/checkout@v6
+   |  _______^
+14 | |       with:
+15 | |         fetch-depth: 0
+   | |______________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:13:13
+   |
+13 |     - uses: actions/checkout@v6
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:17:13
+   |
+17 |       uses: actions/setup-python@v6
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:36:13
+   |
+36 |       uses: pypa/gh-action-pypi-publish@release/v1
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+7 findings (3 suppressed): 0 informational, 1 low, 0 medium, 3 high
+
+
+========================================
+REPOSITORY: bandit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\bandit\2026-03-18\.github\workflows\publish-to-test-pypi.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:13:7
+   |
+13 |       - uses: actions/checkout@v6
+   |  _______^
+14 | |       with:
+15 | |         fetch-depth: 0
+   | |______________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:13:13
+   |
+13 |     - uses: actions/checkout@v6
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:17:13
+   |
+17 |       uses: actions/setup-python@v6
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:35:13
+   |
+35 |       uses: pypa/gh-action-pypi-publish@release/v1
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+7 findings (3 suppressed): 0 informational, 1 low, 0 medium, 3 high
+
+
+========================================
+REPOSITORY: bandit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\bandit\2026-03-18\.github\workflows\pythonpackage.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:12:7
+   |
+12 |       - name: Checkout repository
+   |  _______^
+13 | |       uses: actions/checkout@v6
+   | |_______________________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+help[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:31:7
+   |
+31 |       - name: Checkout repository
+   |  _______^
+32 | |       uses: actions/checkout@v6
+33 | |       with:
+34 | |         fetch-depth: 2
+   | |______________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+help[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:60:7
+   |
+60 |       - name: Checkout repository
+   |  _______^
+61 | |       uses: actions/checkout@v6
+   | |_______________________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:1:1
+   |
+ 1 | / name: Build and Test Bandit
+ 2 | |
+ 3 | | on: [push, pull_request]
+...  |
+71 | |       run: tox run -e py${{ matrix.python-version[1] }}
+72 | |
+   | |_^ default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:6:3
+   |
+ 6 | /   format:
+ 7 | |     runs-on: ubuntu-latest
+ 8 | |     strategy:
+ 9 | |       matrix:
+...  |
+22 | |     - name: Run tox
+23 | |       run: tox run -e format
+   | |                            ^
+   | |                            |
+   | |____________________________this job
+   |                              default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:25:3
+   |
+25 | /   pep8:
+26 | |     runs-on: ubuntu-latest
+27 | |     strategy:
+28 | |       matrix:
+...  |
+43 | |     - name: Run tox
+44 | |       run: tox run -e pep8
+   | |                          ^
+   | |                          |
+   | |__________________________this job
+   |                            default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:46:3
+   |
+46 | /   tests:
+47 | |     strategy:
+48 | |       matrix:
+49 | |         python-version: [
+...  |
+71 | |       run: tox run -e py${{ matrix.python-version[1] }}
+72 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:13:13
+   |
+13 |       uses: actions/checkout@v6
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:15:13
+   |
+15 |       uses: actions/setup-python@v6
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:32:13
+   |
+32 |       uses: actions/checkout@v6
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:36:13
+   |
+36 |       uses: actions/setup-python@v6
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:61:13
+   |
+61 |       uses: actions/checkout@v6
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:63:13
+   |
+63 |       uses: actions/setup-python@v6
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+17 findings (4 suppressed): 0 informational, 3 low, 4 medium, 6 high
+
+
+========================================
+REPOSITORY: detect-secrets
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\detect-secrets\2026-03-18\.github\workflows\ci.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:22:7
+   |
+22 |     - uses: actions/checkout@v4
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:15:3
+   |
+15 | /   main:
+16 | |     runs-on: ${{ matrix.os }}
+17 | |     strategy:
+18 | |       matrix:
+...  |
+30 | |     - run: tox -e mypy
+31 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:22:13
+   |
+22 |     - uses: actions/checkout@v4
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:23:13
+   |
+23 |     - uses: actions/setup-python@v5
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+7 findings (3 suppressed): 0 informational, 0 low, 2 medium, 2 high
+
+
+========================================
+REPOSITORY: detect-secrets
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\detect-secrets\2026-03-18\.github\workflows\pypi.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:20:7
+   |
+20 |     - uses: actions/checkout@v4
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:35:7
+   |
+35 |     - uses: actions/checkout@v4
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:4:1
+   |
+ 4 | / name: detect-secrets-pypi
+ 5 | |
+ 6 | | on:
+ 7 | |   push:
+...  |
+47 | |         password: ${{ secrets.pypi_password }}
+48 | |
+   | |_^ default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:13:3
+   |
+13 | /   tox:
+14 | |     runs-on: ${{ matrix.os }}
+15 | |     strategy:
+16 | |       matrix:
+...  |
+27 | |     - run: tox -e py
+28 | |     - run: tox -e mypy
+   | |                      ^
+   | |                      |
+   | |______________________this job
+   |                        default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:30:3
+   |
+30 | /   deploy:
+31 | |     # Run tests beforing deploying to pypi
+32 | |     needs: tox
+33 | |     runs-on: ubuntu-latest
+...  |
+47 | |         password: ${{ secrets.pypi_password }}
+48 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+info[use-trusted-publishing]: prefer trusted publishing for authentication
+  --> <stdin>:45:7
+   |
+45 |       uses: pypa/gh-action-pypi-publish@release/v1
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this step
+46 |       with:
+47 |         password: ${{ secrets.pypi_password }}
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ uses a manually-configured credential instead of Trusted Publishing
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#use-trusted-publishing
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:20:13
+   |
+20 |     - uses: actions/checkout@v4
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:21:13
+   |
+21 |     - uses: actions/setup-python@v5
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:35:13
+   |
+35 |     - uses: actions/checkout@v4
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:37:13
+   |
+37 |       uses: actions/setup-python@v5
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:45:13
+   |
+45 |       uses: pypa/gh-action-pypi-publish@release/v1
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+15 findings (4 suppressed): 1 informational, 0 low, 5 medium, 5 high
+
+
+========================================
+REPOSITORY: gitleaks
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\gitleaks\2026-03-18\.github\workflows\gitleaks.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:11:9
+   |
+11 |         - uses: actions/checkout@v3
+   |  _________^
+12 | |         with:
+13 | |           fetch-depth: 0
+   | |________________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:6:3
+   |
+ 6 | /   scan:
+ 7 | |     name: gitleaks
+ 8 | |     runs-on: ubuntu-latest
+ 9 | |     if: ${{ github.repository == 'gitleaks/gitleaks' }}
+...  |
+17 | |           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE}}
+18 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:11:15
+   |
+11 |       - uses: actions/checkout@v3
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:14:15
+   |
+14 |       - uses: gitleaks/gitleaks-action@v2
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+7 findings (3 suppressed): 0 informational, 0 low, 2 medium, 2 high
+
+
+========================================
+REPOSITORY: gitleaks
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\gitleaks\2026-03-18\.github\workflows\release.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:19:9
+   |
+19 |         - name: Checkout repository
+   |  _________^
+20 | |         uses: actions/checkout@v2
+   | |_________________________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+ INFO audit: zizmor: =ƒîê completed <stdin>
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:20:15
+   |
+20 |         uses: actions/checkout@v2
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+7 findings (5 suppressed): 0 informational, 0 low, 1 medium, 1 high
+
+
+========================================
+REPOSITORY: gitleaks
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\gitleaks\2026-03-18\.github\workflows\test.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:18:9
+   |
+18 |       - uses: actions/checkout@v3
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:12:3
+   |
+12 | /   test:
+13 | |     strategy:
+14 | |       matrix:
+15 | |         platform: [ ubuntu-latest, windows-latest ]
+...  |
+37 | |         run: go generate ./... && git diff --exit-code
+38 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:18:15
+   |
+18 |       - uses: actions/checkout@v3
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:21:15
+   |
+21 |         uses: actions/setup-go@v2
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+7 findings (3 suppressed): 0 informational, 0 low, 2 medium, 2 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\changelog.yml
+EXIT CODE: 0
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+No findings to report. Good job! (4 suppressed)
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\diff_shades.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:48:11
+   |
+44 |       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+48 |           pip-install: --group diff-shades --group diff-shades-comment
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:77:11
+   |
+73 |       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+77 |           pip-install: --group diff-shades
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+help[misfeature]: usage of GitHub Actions misfeatures
+   --> <stdin>:132:11
+    |
+128 |       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+    |               ------------------------------------------------------------- this action
+...
+132 |           pip-install: --group diff-shades
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+    |
+    = note: audit confidence GåÆ High
+    = tip: always use a virtual environment to manage Python packages
+    = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+help[misfeature]: usage of GitHub Actions misfeatures
+   --> <stdin>:200:11
+    |
+196 |       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+    |               ------------------------------------------------------------- this action
+...
+200 |           pip-install: --group diff-shades --group diff-shades-comment
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+    |
+    = note: audit confidence GåÆ High
+    = tip: always use a virtual environment to manage Python packages
+    = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+23 findings (19 suppressed): 0 informational, 4 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\diff_shades_comment.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+error[dangerous-triggers]: use of fundamentally insecure workflow trigger
+ --> <stdin>:4:3
+  |
+4 |   workflow_run:
+  |   ^^^^^^^^^^^^ workflow_run is almost always used insecurely
+  |
+  = note: audit confidence GåÆ Medium
+  = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#dangerous-triggers
+
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:37:11
+   |
+33 |       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+37 |           pip-install: --group diff-shades-comment
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+6 findings (4 suppressed): 0 informational, 1 low, 0 medium, 1 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\docker.yml
+EXIT CODE: 0
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+No findings to report. Good job! (6 suppressed)
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\docs.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:38:11
+   |
+34 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+38 |           pip-install: -e .[d] --group docs
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+3 findings (2 suppressed): 0 informational, 1 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\fuzz.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:40:11
+   |
+35 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+ INFO audit: zizmor: =ƒîê completed <stdin>
+40 |           pip-install: --group tox
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+4 findings (3 suppressed): 0 informational, 1 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\lint.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:35:11
+   |
+31 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+35 |           pip-install: -e . --group tox
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+3 findings (2 suppressed): 0 informational, 1 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\post_release.yml
+EXIT CODE: 0
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+No findings to report. Good job! (8 suppressed)
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\publish_binaries.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:49:11
+   |
+45 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+49 |           pip-install: .[colorama] --group binary
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+info[superfluous-actions]: action functionality is already included by the runner
+  --> <stdin>:62:15
+   |
+61 |       - name: Upload binary as release asset
+   |         ------------------------------------ this step
+62 |         uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2.5.0
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use `gh release` in a script step
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#superfluous-actions
+
+8 findings (6 suppressed): 1 informational, 1 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\pypi_upload.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:31:11
+   |
+27 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+31 |           pip-install: --group wheels
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+help[misfeature]: usage of GitHub Actions misfeatures
+   --> <stdin>:104:11
+    |
+100 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+    |               ------------------------------------------------------------- this action
+...
+104 |           pip-install: --group build
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+    |
+    = note: audit confidence GåÆ High
+    = tip: always use a virtual environment to manage Python packages
+    = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+5 findings (3 suppressed): 0 informational, 2 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\release_tests.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:45:11
+   |
+40 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+45 |           pip-install: --group coverage
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+3 findings (2 suppressed): 0 informational, 1 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\test.yml
+EXIT CODE: 12
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+help[misfeature]: usage of GitHub Actions misfeatures
+  --> <stdin>:60:11
+   |
+55 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+   |               ------------------------------------------------------------- this action
+...
+60 |           pip-install: --group tox
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+   |
+   = note: audit confidence GåÆ High
+   = tip: always use a virtual environment to manage Python packages
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+help[misfeature]: usage of GitHub Actions misfeatures
+   --> <stdin>:120:11
+    |
+116 |         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+    |               ------------------------------------------------------------- this action
+...
+120 |           pip-install: -e .[uvloop]
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^ installs packages in a brittle manner
+    |
+    = note: audit confidence GåÆ High
+    = tip: always use a virtual environment to manage Python packages
+    = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#misfeature
+
+6 findings (4 suppressed): 0 informational, 2 low, 0 medium, 0 high
+
+
+========================================
+REPOSITORY: black
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\black\2026-03-18\.github\workflows\zizmor.yml
+EXIT CODE: 0
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+No findings to report. Good job! (1 suppressed)
+ INFO audit: zizmor: =ƒîê completed <stdin>
+
+
+========================================
+REPOSITORY: pre-commit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\pre-commit\2026-03-18\.github\workflows\languages.yaml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[artipacked]: credential persistence through GitHub Actions artifacts
+  --> <stdin>:19:7
+   |
+19 |       - uses: actions/checkout@v3
+   |  _______^
+20 | |       with:
+21 | |         fetch-depth: 0
+   | |______________________^ does not set persist-credentials: false
+   |
+   = note: audit confidence GåÆ Low
+   = note: this finding has an auto-fix
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#artipacked
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:1:1
+   |
+ 1 | / name: languages
+ 2 | |
+ 3 | | on:
+ 4 | |   push:
+...  |
+84 | |       run: echo job failed && exit 1
+85 | |
+   | |_^ default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:14:3
+   |
+14 | /   vars:
+15 | |     runs-on: ubuntu-latest
+16 | |     outputs:
+17 | |       languages: ${{ steps.vars.outputs.languages }}
+...  |
+28 | |       run: testing/languages ${{ github.event_name == 'push' && '--all' || '' }}
+29 | |       id: vars
+   | |              ^
+   | |              |
+   | |______________this job
+   |                default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:30:3
+   |
+30 | /   language:
+31 | |     needs: [vars]
+32 | |     runs-on: ${{ matrix.os }}
+33 | |     if: needs.vars.outputs.languages != '[]'
+...  |
+75 | |     - name: check coverage
+76 | |       run: coverage report --include pre_commit/languages/${{ matrix.language }}.py,tests/languages/${{ matrix.language }}_test.py
+   | |                                                                                                                                  ^
+   | |                                                                                                                                  |
+   | |__________________________________________________________________________________________________________________________________this job
+   |                                                                                                                                    default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:77:3
+   |
+77 | /   collector:
+78 | |     needs: [language]
+79 | |     if: always()
+80 | |     runs-on: ubuntu-latest
+...  |
+84 | |       run: echo job failed && exit 1
+85 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:19:13
+   |
+19 |     - uses: actions/checkout@v3
+   |             ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:22:13
+   |
+22 |     - uses: actions/setup-python@v4
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:39:13
+   |
+39 |     - uses: asottile/workflows/.github/actions/fast-checkout@v1.8.1
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:40:13
+   |
+40 |     - uses: actions/setup-python@v4
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:66:13
+   |
+66 |     - uses: haskell/actions/setup@v2
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:68:13
+   |
+68 |     - uses: r-lib/actions/setup-r@v2
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+18 findings (7 suppressed): 0 informational, 0 low, 5 medium, 6 high
+
+
+========================================
+REPOSITORY: pre-commit
+FILE: C:\Users\DSU\Documents\RSA-CICD-Study\data\workflow_snapshots\pre-commit\2026-03-18\.github\workflows\main.yml
+EXIT CODE: 14
+zizmor.exe :  INFO zizmor: =ƒîê zizmor v1.33.1
+At line:13 char:34
++             $output = $content | & "$scripts\zizmor.exe" - 2>&1
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( INFO zizmor: =ƒîê zizmor v1.33.1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ WARN audit: zizmor: zizmor is running in offline mode by default; some audits and auto-fixes will not be available. see 
+https://docs.zizmor.sh/usage/#operating-modes for details
+ INFO audit: zizmor: =ƒîê completed <stdin>
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:1:1
+   |
+ 1 | / name: main
+ 2 | |
+ 3 | | on:
+ 4 | |   push:
+...  |
+23 | |       os: ubuntu-latest
+24 | |
+   | |_^ default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:14:3
+   |
+14 | /   main-windows:
+15 | |     uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+16 | |     with:
+17 | |       env: '["py310"]'
+18 | |       os: windows-latest
+   | |                        ^
+   | |                        |
+   | |________________________this job
+   |                          default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+warning[excessive-permissions]: overly broad permissions
+  --> <stdin>:19:3
+   |
+19 | /   main-linux:
+20 | |     uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+21 | |     with:
+22 | |       env: '["py310", "py311", "py312", "py313"]'
+23 | |       os: ubuntu-latest
+24 | |
+   | | ^
+   | | |
+   | |_this job
+   |   default permissions used due to no permissions: block
+   |
+   = note: audit confidence GåÆ Medium
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#excessive-permissions
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:15:11
+   |
+15 |     uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> <stdin>:20:11
+   |
+20 |     uses: asottile/workflows/.github/workflows/tox.yml@v1.8.1
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence GåÆ High
+   = help: audit documentation GåÆ https://docs.zizmor.sh/audits/#unpinned-uses
+
+5 findings: 0 informational, 0 low, 3 medium, 2 high
+

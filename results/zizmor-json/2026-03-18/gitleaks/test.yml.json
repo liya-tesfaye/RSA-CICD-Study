@@ -1,0 +1,382 @@
+[
+  {
+    "ident": "artipacked",
+    "desc": "credential persistence through GitHub Actions artifacts",
+    "url": "https://docs.zizmor.sh/audits/#artipacked",
+    "determinations": {
+      "confidence": "Low",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "does not set persist-credentials: false",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 259,
+              "end": 284
+            }
+          },
+          "feature": "uses: actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": [
+      {
+        "title": "set persist-credentials: false",
+        "key": {
+          "Stdin": {}
+        },
+        "disposition": "unsafe"
+      }
+    ]
+  },
+  {
+    "ident": "excessive-permissions",
+    "desc": "overly broad permissions",
+    "url": "https://docs.zizmor.sh/audits/#excessive-permissions",
+    "determinations": {
+      "confidence": "Medium",
+      "severity": "Medium",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this job",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Related"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 38,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 112,
+              "end": 739
+            }
+          },
+          "feature": "  test:\r\n    strategy:\r\n      matrix:\r\n        platform: [ ubuntu-latest, windows-latest ]\r\n    runs-on: ${{ matrix.platform }}\r\n    steps:\r\n      - uses: actions/checkout@v3\r\n\r\n      - name: Set up Go\r\n        uses: actions/setup-go@v2\r\n        with:\r\n          go-version: 1.24\r\n\r\n      - name: Build\r\n        run: go build ./...\r\n\r\n      - name: Set up gotestsum\r\n        run: |\r\n          go install gotest.tools/gotestsum@latest\r\n\r\n      - name: Test\r\n        run: |\r\n          gotestsum --raw-command -- go test -json ./... --race\r\n\r\n      - name: Validate Config\r\n        run: go generate ./... && git diff --exit-code\r\n\r\n",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "default permissions used due to no permissions: block",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 11,
+              "column": 2
+            },
+            "end_point": {
+              "row": 38,
+              "column": 0
+            },
+            "offset_span": {
+              "start": 112,
+              "end": 739
+            }
+          },
+          "feature": "  test:\r\n    strategy:\r\n      matrix:\r\n        platform: [ ubuntu-latest, windows-latest ]\r\n    runs-on: ${{ matrix.platform }}\r\n    steps:\r\n      - uses: actions/checkout@v3\r\n\r\n      - name: Set up Go\r\n        uses: actions/setup-go@v2\r\n        with:\r\n          go-version: 1.24\r\n\r\n      - name: Build\r\n        run: go build ./...\r\n\r\n      - name: Set up gotestsum\r\n        run: |\r\n          go install gotest.tools/gotestsum@latest\r\n\r\n      - name: Test\r\n        run: |\r\n          gotestsum --raw-command -- go test -json ./... --race\r\n\r\n      - name: Validate Config\r\n        run: go generate ./... && git diff --exit-code\r\n\r\n",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 8
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 259,
+              "end": 284
+            }
+          },
+          "feature": "uses: actions/checkout@v3",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 0
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/checkout@v3"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 17,
+              "column": 14
+            },
+            "end_point": {
+              "row": 17,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 265,
+              "end": 284
+            }
+          },
+          "feature": "actions/checkout@v3",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  },
+  {
+    "ident": "unpinned-uses",
+    "desc": "unpinned action reference",
+    "url": "https://docs.zizmor.sh/audits/#unpinned-uses",
+    "determinations": {
+      "confidence": "High",
+      "severity": "High",
+      "persona": "Regular"
+    },
+    "locations": [
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "this step",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              }
+            ]
+          },
+          "feature_kind": "Normal",
+          "kind": "Hidden"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 19,
+              "column": 8
+            },
+            "end_point": {
+              "row": 22,
+              "column": 26
+            },
+            "offset_span": {
+              "start": 296,
+              "end": 389
+            }
+          },
+          "feature": "name: Set up Go\r\n        uses: actions/setup-go@v2\r\n        with:\r\n          go-version: 1.24",
+          "comments": []
+        }
+      },
+      {
+        "symbolic": {
+          "key": {
+            "Stdin": {}
+          },
+          "annotation": "action is not pinned to a hash (required by blanket policy)",
+          "route": {
+            "route": [
+              {
+                "Key": "jobs"
+              },
+              {
+                "Key": "test"
+              },
+              {
+                "Key": "steps"
+              },
+              {
+                "Index": 1
+              },
+              {
+                "Key": "uses"
+              }
+            ]
+          },
+          "feature_kind": {
+            "Subfeature": {
+              "after": 0,
+              "fragment": {
+                "Raw": "actions/setup-go@v2"
+              }
+            }
+          },
+          "kind": "Primary"
+        },
+        "concrete": {
+          "location": {
+            "start_point": {
+              "row": 20,
+              "column": 14
+            },
+            "end_point": {
+              "row": 20,
+              "column": 33
+            },
+            "offset_span": {
+              "start": 327,
+              "end": 346
+            }
+          },
+          "feature": "actions/setup-go@v2",
+          "comments": []
+        }
+      }
+    ],
+    "ignored": false,
+    "fixes": []
+  }
+]
